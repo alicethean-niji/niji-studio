@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重生之末日同行 · 第一章</title>
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --text: #2a2a2a;
+    --text-sub: #888;
+    --text-muted: #aaa;
+    --border: rgba(0,0,0,0.1);
+    --btn-bg: #1a1a1a;
+    --btn-text: #fff;
+    --ch-bg: rgba(255,255,255,0.5);
+    --ch-border: rgba(0,0,0,0.08);
+    --ch-hover: rgba(255,255,255,0.8);
+  }
+  [data-mode="night"] {
+    --bg: #141414;
+    --text: #d4d0c8;
+    --text-sub: #666;
+    --text-muted: #444;
+    --border: rgba(255,255,255,0.08);
+    --btn-bg: #d4d0c8;
+    --btn-text: #141414;
+    --ch-bg: rgba(255,255,255,0.04);
+    --ch-border: rgba(255,255,255,0.07);
+    --ch-hover: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', 'Noto Serif SC', serif;
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    transition: background 0.3s, border-color 0.3s;
+    height: 52px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: sans-serif;
+    letter-spacing: .06em;
+  }
+  .nav-divider {
+    width: 0.5px;
+    height: 14px;
+    background: var(--border);
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
+  }
+  .nav-link {
+    font-size: 13px;
+    color: var(--text-sub);
+    font-family: sans-serif;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    transition: color 0.2s;
+    font-family: sans-serif;
+  }
+  .nav-link:hover { color: var(--text); }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .font-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .font-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0.5px solid var(--ch-border);
+    background: var(--ch-bg);
+    color: var(--text-sub);
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: sans-serif;
+  }
+  .font-btn:hover { color: var(--text); background: var(--ch-hover); }
+  .font-size-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: sans-serif;
+    min-width: 24px;
+    text-align: center;
+  }
+  .mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ch-bg);
+    border: 0.5px solid var(--ch-border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-sub);
+    font-family: sans-serif;
+    transition: all 0.2s;
+  }
+  .mode-toggle:hover { color: var(--text); }
+  .content {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 52px 36px 72px;
+    flex: 1;
+    width: 100%;
+  }
+  .chapter-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .chapter-label {
+    font-size: 11px;
+    font-family: sans-serif;
+    color: var(--text-muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .chapter-title {
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .chapter-meta {
+    font-size: 12px;
+    font-family: sans-serif;
+    color: var(--text-muted);
+  }
+  .body-text {
+    font-size: 17px;
+    line-height: 2.1;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    transition: font-size 0.2s;
+  }
+  .body-text p {
+    margin-bottom: 1.6em;
+    text-indent: 2em;
+  }
+  .body-text p:first-child { text-indent: 0; }
+  .scene-break {
+    text-align: center;
+    color: var(--text-muted);
+    margin: 2.4em 0;
+    font-size: 14px;
+    letter-spacing: .4em;
+  }
+  .chapter-nav {
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-btn {
+    background: var(--ch-bg);
+    border: 0.5px solid var(--ch-border);
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 13px;
+    color: var(--text-sub);
+    cursor: pointer;
+    font-family: sans-serif;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--ch-hover); color: var(--text); }
+  .nav-btn.primary {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: transparent;
+  }
+  .nav-btn.primary:hover { opacity: 0.85; }
+  .chapter-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: sans-serif;
+  }
+  .footer {
+    border-top: 0.5px solid var(--border);
+    padding: 20px 36px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: sans-serif;
+    transition: border-color 0.3s, color 0.3s;
+    letter-spacing: .02em;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="nav-logo">NIJI Studio</span>
+    <div class="nav-divider"></div>
+    <div class="nav-links">
+      <button class="nav-link">首页</button>
+      <button class="nav-link">书阁</button>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="font-controls">
+      <button class="font-btn" onclick="changeFont(-1)">A−</button>
+      <span class="font-size-label" id="font-label">17</span>
+      <button class="font-btn" onclick="changeFont(1)">A+</button>
+    </div>
+    <button class="mode-toggle" onclick="toggleMode()">
+      <span id="mode-icon">🌙</span>
+      <span id="mode-label">夜间</span>
+    </button>
+  </div>
+</div>
+
+<div class="content">
+  <div class="chapter-header">
+    <div class="chapter-label">第一章</div>
+    <div class="chapter-title">重生那天</div>
+    <div class="chapter-meta">5,200 字 · 约 13 分钟阅读</div>
+  </div>
+
+  <div class="body-text" id="body">
+    <p>汪书乔睁开眼的那一刻，首先映入眼帘的是一片刺眼的白。</p>
+    <p>她以为自己死了。</p>
+    <p>那种感觉太真实了——在废墟里被压了三天三夜，喉咙干得像砂纸，意识一点一点地涣散，最后什么都不知道了。她以为那就是终点，以为末世里的她就这样消失在某个没有名字的废墟角落，没有人知道，也没有人在乎。</p>
+    <p>可她还活着。</p>
+    <p>不对。</p>
+    <p>她慢慢坐起来，手撑在床板上，感受到了熟悉的棉布触感。床很软，枕头有淡淡的洗衣粉香气，阳光从窗帘缝隙里漏进来，在地板上画了一条细长的金线。</p>
+    <p>这不是末世里的场景。</p>
+
+    <div class="scene-break">· · ·</div>
+
+    <p>她的房间。末世之前的房间。</p>
+    <p>书桌上摆着一排小说，她认得出来——那是她高中时最喜欢的几本末世文，书脊已经被翻得有些褪色。手机插在充电器上，屏幕亮了一下，显示的日期让她整个人僵在原地。</p>
+    <p>两年前。末世爆发的前三个月。</p>
+    <p>汪书乔坐在床上，很久没有动。窗外传来楼下邻居晾衣服的声音，有人在骑自行车，有人在喊孩子回家吃饭。一切都是那么普通，那么平静，像是她经历的那半年不过是一场漫长的噩梦。</p>
+    <p>但她知道不是。</p>
+    <p>那些记忆太清晰了，每一个人的脸，每一次选择，每一个她没能救下来的人——都清清楚楚地刻在脑子里，一点也没有模糊。</p>
+
+    <div class="scene-break">· · ·</div>
+
+    <p>她重生了。</p>
+    <p>汪书乔闭上眼睛，深吸一口气，把那些翻涌的情绪压下去。</p>
+    <p>她在末世里活了半年，见过太多人在崩溃里消耗自己，最后什么都做不了。她不想成为那样的人，这一次也不会。</p>
+    <p>有三个月的时间。</p>
+    <p>她需要开始准备了。</p>
+  </div>
+
+  <div class="chapter-nav">
+    <button class="nav-btn">← 上一章</button>
+    <span class="chapter-count">第 1 章 / 共 60 章</span>
+    <button class="nav-btn primary">下一章 →</button>
+  </div>
+</div>
+
+<footer class="footer">
+  © 2026 Niji Studio 书阁 · 所有作品均为虚构，如有雷同纯属巧合
+</footer>
+
+<script>
+  let isNight = false;
+  let fontSize = 17;
+
+  function toggleMode() {
+    isNight = !isNight;
+    document.body.setAttribute('data-mode', isNight ? 'night' : '');
+    document.getElementById('mode-icon').textContent = isNight ? '☀️' : '🌙';
+    document.getElementById('mode-label').textContent = isNight ? '日间' : '夜间';
+  }
+
+  function changeFont(delta) {
+    fontSize = Math.min(22, Math.max(14, fontSize + delta));
+    document.getElementById('body').style.fontSize = fontSize + 'px';
+    document.getElementById('font-label').textContent = fontSize;
+  }
+</script>
+</body>
+</html>
